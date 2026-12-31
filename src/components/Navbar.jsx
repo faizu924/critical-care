@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   HeartPulse,
   LayoutDashboard,
+  Menu,
   Search,
   UserCheck,
   Users,
@@ -32,6 +33,7 @@ const Navbar = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => {
@@ -131,11 +133,28 @@ const Navbar = ({
       setProfileOpen((prev) => !prev);
       setSearchOpen(false);
       setNotifOpen(false);
+      setMobileMenuOpen(false);
     }}
     title="Dr. Smith — Consultant Critical Care"
     className="w-9 h-9 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center hover:bg-slate-800 transition-colors cursor-pointer shadow-xs"
   >
             DS
+          </button>
+
+          {/* Mobile Hamburger Menu Button (three lines, visible only on mobile) */}
+          <button
+    type="button"
+    onClick={() => {
+      setMobileMenuOpen((prev) => !prev);
+      setSearchOpen(false);
+      setNotifOpen(false);
+      setProfileOpen(false);
+    }}
+    aria-label="Toggle navigation menu"
+    aria-expanded={mobileMenuOpen}
+    className="md:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200/80 flex items-center justify-center text-slate-700 transition-colors cursor-pointer"
+  >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
           {
@@ -283,10 +302,30 @@ const Navbar = ({
         </div>
       </div>
 
+      {/* Mobile Dropdown Navigation (opened via three-line hamburger, mobile only) */}
+      {mobileMenuOpen && <nav className="md:hidden border-t border-slate-100 bg-white px-4 py-2.5 space-y-1 shadow-md">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                onSelectTab(item.id);
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${isActive ? "bg-teal-50 text-teal-800 border border-teal-200/80" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"}`}
+            >
+                  <Icon className={`w-4 h-4 ${isActive ? "text-teal-600" : "text-slate-500"}`} />
+                  <span>{item.label}</span>
+                </button>;
+          })}
+        </nav>}
+
       {
-    /* Mobile Navigation */
+    /* Tablet Navigation (hidden on mobile, shown on tablet md..lg) */
   }
-      <div className="lg:hidden flex items-center gap-1 overflow-x-auto px-4 py-2 border-t border-slate-100 bg-white">
+      <div className="hidden md:flex lg:hidden items-center gap-1 overflow-x-auto px-4 py-2 border-t border-slate-100 bg-white">
         {NAV_ITEMS.map((item) => {
     const Icon = item.icon;
     const isActive = activeTab === item.id;
