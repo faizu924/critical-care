@@ -62,20 +62,23 @@ const Navbar = ({
   });
   return <>
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-3 sm:gap-4">
         {
     /* Brand Logo */
   }
         <button
     type="button"
     onClick={() => onSelectTab("dashboard")}
-    className="flex items-center text-left group cursor-pointer shrink-0"
+    className="flex flex-col items-start text-left group cursor-pointer shrink-0"
   >
           <img
     src="/bloomlife-logo.png"
     alt="BloomLife Hospital"
-    className="h-10 w-auto object-contain group-hover:opacity-90 transition-opacity"
+    className="h-8 sm:h-9 w-auto object-contain group-hover:opacity-90 transition-opacity"
   />
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-tight text-slate-600 leading-tight mt-0.5 whitespace-nowrap">
+            Critical Care Unit Dashboard
+          </span>
         </button>
 
         {
